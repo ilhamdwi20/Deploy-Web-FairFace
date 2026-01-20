@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ translations[lang]['title_login'] }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f5ff;
+            --secondary: #7b2fff;
+            --dark: #0a0a0f;
+            --darker: #050508;
+        }
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--darker);
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, rgba(123, 47, 255, 0.1), transparent 70%), var(--darker);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+        }
+        .btn-cyber {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            transition: all 0.3s ease;
+        }
+        .btn-cyber:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+        }
+        .neon-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .neon-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.2);
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="absolute top-4 right-4 z-50 font-orbitron">
+        <a href="{{ url_for('set_language', lang='en') }}" class="{{ 'text-cyan-400' if lang == 'en' else 'text-gray-500 hover:text-white' }} transition-colors font-bold no-underline">EN</a>
+        <span class="text-gray-600 mx-1">|</span>
+        <a href="{{ url_for('set_language', lang='id') }}" class="{{ 'text-cyan-400' if lang == 'id' else 'text-gray-500 hover:text-white' }} transition-colors font-bold no-underline">ID</a>
+    </div>
+    <div class="bg-animated"></div>
+    <div class="glass p-10 rounded-2xl w-full max-w-md">
+        <div class="text-center mb-10">
+            <div class="w-16 h-16 mx-auto mb-4 relative">
+                <div class="absolute inset-0 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-lg rotate-45"></div>
+                <div class="absolute inset-1 bg-gray-900 rounded-lg rotate-45 flex items-center justify-center">
+                    <i class="fas fa-face-smile text-cyan-400 text-2xl -rotate-45"></i>
+                </div>
+            </div>
+            <h1 class="font-orbitron text-3xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+                {{ translations[lang]['app_name'] }}
+            </h1>
+            <p class="text-gray-400 mt-2">{{ translations[lang]['login_subtext'] }}</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="mb-4 p-3 rounded bg-red-500/20 border border-red-500/50 text-red-400 text-sm">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form action="/login" method="POST" class="space-y-6">
+            <div>
+                <label class="block text-gray-400 text-sm mb-2 font-orbitron">{{ translations[lang]['username_label'] }}</label>
+                <input type="text" name="username" required class="w-full p-3 rounded-lg neon-input" placeholder="{{ translations[lang]['username_placeholder'] }}">
+            </div>
+            <div>
+                <label class="block text-gray-400 text-sm mb-2 font-orbitron">{{ translations[lang]['password_label'] }}</label>
+                <input type="password" name="password" required class="w-full p-3 rounded-lg neon-input" placeholder="{{ translations[lang]['password_placeholder'] }}">
+            </div>
+            <button type="submit" class="w-full btn-cyber p-4 font-bold font-orbitron text-white tracking-widest mt-4">
+                {{ translations[lang]['login_button'] }}
+            </button>
+        </form>
+
+        <div class="mt-8 text-center text-gray-600 text-xs">
+            <p>{{ translations[lang]['login_footer_1'] }}</p>
+            <p class="mt-1">{{ translations[lang]['login_footer_2'] }} <span class="text-cyan-500">admin</span> / <span class="text-cyan-500">admin</span> {{ translations[lang]['login_footer_3'] }}</p>
+        </div>
+    </div>
+</body>
+</html>

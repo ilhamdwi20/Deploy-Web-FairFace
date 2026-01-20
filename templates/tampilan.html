@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ translations[lang]['title_main'] }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f5ff;
+            --secondary: #7b2fff;
+            --accent: #ff2d95;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--darker);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        .font-rajdhani { font-family: 'Rajdhani', sans-serif; }
+
+        /* Animated Background */
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(123, 47, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 45, 149, 0.05) 0%, transparent 50%),
+                var(--darker);
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .glass-strong {
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Neon Effects */
+        .neon-text {
+            text-shadow:
+                0 0 10px var(--primary),
+                0 0 20px var(--primary),
+                0 0 40px var(--primary);
+        }
+
+        .neon-border {
+            box-shadow:
+                0 0 5px var(--primary),
+                0 0 10px var(--primary),
+                inset 0 0 5px rgba(0, 245, 255, 0.1);
+        }
+
+        .neon-glow {
+            box-shadow:
+                0 0 20px rgba(0, 245, 255, 0.3),
+                0 0 40px rgba(0, 245, 255, 0.2),
+                0 0 60px rgba(0, 245, 255, 0.1);
+        }
+
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn-cyber {
+            position: relative;
+            padding: 12px 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .btn-cyber::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-cyber:hover::before {
+            left: 100%;
+        }
+
+        .btn-cyber:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 245, 255, 0.3);
+        }
+
+        .btn-outline {
+            padding: 12px 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--dark);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+        }
+
+        /* Cards */
+        .card-cyber {
+            position: relative;
+            background: linear-gradient(135deg, rgba(123, 47, 255, 0.1), rgba(0, 245, 255, 0.05));
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .card-cyber::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 40%, rgba(0, 245, 255, 0.1) 50%, transparent 60%);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .card-cyber:hover::before {
+            transform: translateX(100%);
+        }
+
+        .card-cyber:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 245, 255, 0.15);
+        }
+
+        /* Progress Bars */
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .progress-cyan { background: linear-gradient(90deg, #00f5ff, #00a8ff); }
+        .progress-purple { background: linear-gradient(90deg, #7b2fff, #ff2d95); }
+        .progress-pink { background: linear-gradient(90deg, #ff2d95, #ff6b6b); }
+
+        /* Scanning Animation */
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: scan 2s linear infinite;
+            opacity: 0;
+        }
+
+        .scanning .scan-line {
+            opacity: 1;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        /* Face Detection Box */
+        .detection-box {
+            position: absolute;
+            border: 2px solid var(--primary);
+            animation: pulse-border 1.5s ease infinite;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 245, 255, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(0, 245, 255, 0); }
+        }
+
+        /* Stats Counter */
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Tab System */
+        .tab-btn {
+            padding: 15px 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(123, 47, 255, 0.2));
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-btn:hover:not(.active) {
+            border-color: rgba(0, 245, 255, 0.5);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Upload Zone */
+        .upload-zone {
+            border: 2px dashed rgba(0, 245, 255, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            border-color: var(--primary);
+            background: rgba(0, 245, 255, 0.05);
+        }
+
+        /* Result Tags */
+        .result-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Fade Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.6s ease forwards;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary), var(--secondary));
+            border-radius: 4px;
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            background: #000;
+            border: 2px solid rgba(0, 245, 255, 0.3);
+            overflow: hidden;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Loader */
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(0, 245, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Corner Decorations */
+        .corner-decoration {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary);
+        }
+
+        .corner-tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+        .corner-tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+        .corner-bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+        .corner-br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Typing Effect */
+        .typing-text::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Hexagon */
+        .hexagon {
+            width: 100px;
+            height: 115px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+
+        /* History Table */
+        .history-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .history-table th {
+            padding: 15px;
+            text-align: left;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--primary);
+            border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+        }
+
+        .history-table td {
+            padding: 15px;
+            background: rgba(0, 245, 255, 0.03);
+        }
+
+        .history-table tr td:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        .history-table tr td:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .btn-cyber, .btn-outline {
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 0.7rem;
+            }
+        }
+
+        /* Dark mode is default, light mode support */
+        @media (prefers-color-scheme: light) {
+            body.light-mode {
+                --dark: #f5f5f5;
+                --darker: #ffffff;
+                --glass: rgba(0, 0, 0, 0.03);
+                --glass-border: rgba(0, 0, 0, 0.08);
+                color: #1a1a2e;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animated"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-strong">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+                    <div class="w-10 h-10 md:w-12 md:h-12 relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-lg rotate-45"></div>
+                        <div class="absolute inset-1 bg-gray-900 rounded-lg rotate-45 flex items-center justify-center">
+                            <i class="fas fa-face-smile text-cyan-400 text-lg -rotate-45"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="font-orbitron text-lg md:text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+                            FAIRFACE
+                        </h1>
+                        <p class="text-xs text-gray-500 hidden sm:block">AI Detection System</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <button class="nav-link active" onclick="showPage('home')" data-page="home">{{ translations[lang]['nav_home'] }}</button>
+                    <button class="nav-link" onclick="showPage('detection')" data-page="detection">{{ translations[lang]['nav_detection'] }}</button>
+                    <button class="nav-link" onclick="showPage('dashboard')" data-page="dashboard">{{ translations[lang]['nav_dashboard'] }}</button>
+                    <button class="nav-link" onclick="showPage('about')" data-page="about">{{ translations[lang]['nav_about'] }}</button>
+                    <!-- Language Switcher -->
+                    <div class="flex items-center gap-2 border-l border-gray-700 pl-6">
+                        <a href="{{ url_for('set_language', lang='en') }}" class="{{ 'text-cyan-400' if lang == 'en' else 'text-gray-500 hover:text-white' }} font-orbitron font-bold text-sm no-underline">EN</a>
+                        <a href="{{ url_for('set_language', lang='id') }}" class="{{ 'text-cyan-400' if lang == 'id' else 'text-gray-500 hover:text-white' }} font-orbitron font-bold text-sm no-underline">ID</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-2xl text-cyan-400" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden" id="mobileMenu">
+            <div class="px-4 py-4 space-y-2 glass">
+                <button class="block w-full text-left px-4 py-3 hover:bg-cyan-500/10 rounded-lg transition" onclick="showPage('home'); toggleMobileMenu()">
+                    <i class="fas fa-home mr-3 text-cyan-400"></i> {{ translations[lang]['nav_home'] }}
+                </button>
+                <button class="block w-full text-left px-4 py-3 hover:bg-cyan-500/10 rounded-lg transition" onclick="showPage('detection'); toggleMobileMenu()">
+                    <i class="fas fa-camera mr-3 text-cyan-400"></i> {{ translations[lang]['nav_detection'] }}
+                </button>
+                <button class="block w-full text-left px-4 py-3 hover:bg-cyan-500/10 rounded-lg transition" onclick="showPage('dashboard'); toggleMobileMenu()">
+                    <i class="fas fa-chart-bar mr-3 text-cyan-400"></i> {{ translations[lang]['nav_dashboard'] }}
+                </button>
+                <button class="block w-full text-left px-4 py-3 hover:bg-cyan-500/10 rounded-lg transition" onclick="showPage('about'); toggleMobileMenu()">
+                    <i class="fas fa-info-circle mr-3 text-cyan-400"></i> {{ translations[lang]['nav_about'] }}
+                </button>
+                <div class="flex gap-4 px-4 py-3 border-t border-gray-800 mt-2">
+                    <a href="{{ url_for('set_language', lang='en') }}" class="{{ 'text-cyan-400' if lang == 'en' else 'text-gray-500' }} font-bold">EN</a>
+                    <a href="{{ url_for('set_language', lang='id') }}" class="{{ 'text-cyan-400' if lang == 'id' else 'text-gray-500' }} font-bold">ID</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section id="homePage" class="page-section active">
+        <!-- Hero Section -->
+        <div class="min-h-screen flex items-center justify-center px-4 py-20">
+            <div class="max-w-6xl mx-auto text-center">
+                <!-- Animated Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-cyan-500/30 mb-8 fade-in">
+                    <span class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm text-cyan-400 font-medium">{{ translations[lang]['hero_badge'] }}</span>
+                </div>
+
+                <!-- Main Heading -->
+                <h1 class="font-orbitron text-4xl sm:text-5xl md:text-7xl font-black mb-6 leading-tight fade-in" style="animation-delay: 0.1s">
+                    <span class="block text-white">{{ translations[lang]['hero_main_1'] }}</span>
+                    <span class="block bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                        {{ translations[lang]['hero_main_2'] }}
+                    </span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 fade-in" style="animation-delay: 0.2s">
+                    {{ translations[lang]['hero_sub'] }}
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16 fade-in" style="animation-delay: 0.3s">
+                    <button class="btn-cyber" onclick="showPage('detection')">
+                        <i class="fas fa-play mr-2"></i> {{ translations[lang]['hero_btn_start'] }}
+                    </button>
+                    <button class="btn-outline" onclick="showPage('about')">
+                        <i class="fas fa-book mr-2"></i> {{ translations[lang]['hero_btn_learn'] }}
+                    </button>
+                </div>
+
+                <!-- Feature Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                    <div class="card-cyber rounded-xl p-6 fade-in" style="animation-delay: 0.4s">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 flex items-center justify-center">
+                            <i class="fas fa-upload text-2xl text-cyan-400"></i>
+                        </div>
+                        <h3 class="font-orbitron text-lg font-bold mb-2">{{ translations[lang]['feat_upload_title'] }}</h3>
+                        <p class="text-gray-400 text-sm">{{ translations[lang]['feat_upload_desc'] }}</p>
+                    </div>
+
+                    <div class="card-cyber rounded-xl p-6 fade-in" style="animation-delay: 0.5s">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-purple-500/20 to-purple-500/5 flex items-center justify-center">
+                            <i class="fas fa-video text-2xl text-purple-400"></i>
+                        </div>
+                        <h3 class="font-orbitron text-lg font-bold mb-2">{{ translations[lang]['feat_realtime_title'] }}</h3>
+                        <p class="text-gray-400 text-sm">{{ translations[lang]['feat_realtime_desc'] }}</p>
+                    </div>
+
+                    <div class="card-cyber rounded-xl p-6 fade-in" style="animation-delay: 0.6s">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-500/20 to-pink-500/5 flex items-center justify-center">
+                            <i class="fas fa-chart-pie text-2xl text-pink-400"></i>
+                        </div>
+                        <h3 class="font-orbitron text-lg font-bold mb-2">{{ translations[lang]['feat_analytics_title'] }}</h3>
+                        <p class="text-gray-400 text-sm">{{ translations[lang]['feat_analytics_desc'] }}</p>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
+                    <div class="text-center">
+                        <div class="stat-number font-orbitron" id="statAccuracy">98%</div>
+                        <p class="text-gray-500 text-sm">{{ translations[lang]['stat_accuracy'] }}</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="stat-number font-orbitron" id="statSpeed">&lt;2s</div>
+                        <p class="text-gray-500 text-sm">{{ translations[lang]['stat_response'] }}</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="stat-number font-orbitron" id="statRaces">7+</div>
+                        <p class="text-gray-500 text-sm">{{ translations[lang]['stat_races'] }}</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="stat-number font-orbitron" id="statAge">0-100</div>
+                        <p class="text-gray-500 text-sm">{{ translations[lang]['stat_age'] }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-cyan-400 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- DETECTION PAGE -->
+    <section id="detectionPage" class="page-section">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <!-- Page Header -->
+            <div class="text-center mb-8">
+                <h2 class="font-orbitron text-3xl md:text-4xl font-bold mb-2">
+                    <span class="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+                        {{ translations[lang]['det_header_title'] }}
+                    </span>
+                </h2>
+                <p class="text-gray-400">{{ translations[lang]['det_header_sub'] }}</p>
+            </div>
+
+            <!-- Mode Tabs -->
+            <div class="flex justify-center gap-2 mb-8">
+                <button class="tab-btn active" onclick="switchMode('upload')" id="tabUpload">
+                    <i class="fas fa-cloud-upload-alt mr-2"></i> {{ translations[lang]['tab_upload'] }}
+                </button>
+                <button class="tab-btn" onclick="switchMode('realtime')" id="tabRealtime">
+                    <i class="fas fa-video mr-2"></i> {{ translations[lang]['tab_realtime'] }}
+                </button>
+            </div>
+
+            <!-- Detection Container -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Left: Input Area -->
+                <div class="space-y-6">
+                    <!-- Upload Mode -->
+                    <div id="uploadMode" class="card-cyber rounded-2xl p-6">
+                        <h3 class="font-orbitron text-lg font-bold mb-4 flex items-center gap-2">
+                            <i class="fas fa-image text-cyan-400"></i>
+                            {{ translations[lang]['card_upload_title'] }}
+                        </h3>
+
+                        <div class="upload-zone rounded-xl p-8 text-center relative" id="dropZone">
+                            <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                            <div id="uploadPlaceholder">
+                                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center">
+                                    <i class="fas fa-cloud-upload-alt text-3xl text-cyan-400"></i>
+                                </div>
+                                <p class="text-gray-300 mb-2">{{ translations[lang]['drop_text_1'] }}</p>
+                                <p class="text-gray-500 text-sm mb-4">{{ translations[lang]['drop_text_2'] }}</p>
+                                <button class="btn-cyber text-sm" onclick="document.getElementById('imageInput').click()">
+                                    {{ translations[lang]['btn_select_image'] }}
+                                </button>
+                            </div>
+                            <div id="imagePreviewContainer" class="hidden">
+                                <img id="imagePreview" class="max-h-64 mx-auto rounded-lg mb-4">
+                                <button class="btn-outline text-sm" onclick="clearImage()">
+                                    <i class="fas fa-times mr-2"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <button class="btn-cyber w-full mt-6" onclick="analyzeUploadedImage()" id="analyzeBtn">
+                            <i class="fas fa-search mr-2"></i> {{ translations[lang]['btn_analyze'] }}
+                        </button>
+                    </div>
+
+                    <!-- Realtime Mode -->
+                    <div id="realtimeMode" class="card-cyber rounded-2xl p-6 hidden">
+                        <h3 class="font-orbitron text-lg font-bold mb-4 flex items-center gap-2">
+                            <i class="fas fa-video text-purple-400"></i>
+                            {{ translations[lang]['card_realtime_title'] }}
+                        </h3>
+
+                        <div class="video-container rounded-xl overflow-hidden relative" style="aspect-ratio: 4/3;">
+                            <video id="webcam" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                            <canvas id="overlay" class="absolute top-0 left-0 w-full h-full pointer-events-none"></canvas>
+                            <div class="scan-line"></div>
+
+                            <!-- Camera Off State -->
+                            <div id="cameraOff" class="absolute inset-0 flex items-center justify-center bg-gray-900/90">
+                                <div class="text-center">
+                                    <i class="fas fa-video-slash text-4xl text-gray-600 mb-4"></i>
+                                    <p class="text-gray-400">Camera is off</p>
+                                </div>
+                            </div>
+
+                            <!-- Corner Decorations -->
+                            <div class="corner-decoration corner-tl"></div>
+                            <div class="corner-decoration corner-tr"></div>
+                            <div class="corner-decoration corner-bl"></div>
+                            <div class="corner-decoration corner-br"></div>
+                        </div>
+
+                        <div class="flex gap-4 mt-6">
+                            <button class="btn-cyber flex-1" onclick="toggleCamera()" id="cameraBtn">
+                                <i class="fas fa-power-off mr-2"></i> {{ translations[lang]['btn_start_camera'] }}
+                            </button>
+                            <button class="btn-outline flex-1" onclick="captureAndAnalyze()" id="captureBtn" disabled>
+                                <i class="fas fa-camera mr-2"></i> {{ translations[lang]['btn_capture'] }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Results Area -->
+                <div class="space-y-6">
+                    <div class="card-cyber rounded-2xl p-6 min-h-[400px]">
+                        <h3 class="font-orbitron text-lg font-bold mb-6 flex items-center gap-2">
+                            <i class="fas fa-chart-bar text-pink-400"></i>
+                            {{ translations[lang]['card_results_title'] }}
+                        </h3>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="hidden flex flex-col items-center justify-center py-12">
+                            <div class="loader mb-4"></div>
+                            <p class="text-cyan-400 font-medium">{{ translations[lang]['loading_1'] }}</p>
+                            <p class="text-gray-500 text-sm mt-2">{{ translations[lang]['loading_2'] }}</p>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="emptyState" class="flex flex-col items-center justify-center py-12 text-center">
+                            <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                                <i class="fas fa-face-meh text-4xl text-gray-600"></i>
+                            </div>
+                            <p class="text-gray-400 mb-2">{{ translations[lang]['empty_1'] }}</p>
+                            <p class="text-gray-600 text-sm">{{ translations[lang]['empty_2'] }}</p>
+                        </div>
+
+                        <!-- Results -->
+                        <div id="resultsContainer" class="hidden space-y-6">
+                            <!-- Detected Face Preview -->
+                            <div class="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-500/20">
+                                <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-cyan-400">
+                                    <img id="resultFacePreview" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <p class="font-orbitron font-bold text-cyan-400">Face Detected</p>
+                                    <p class="text-gray-400 text-sm" id="resultTimestamp"></p>
+                                </div>
+                                <div class="ml-auto">
+                                    <span class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-sm">
+                                        <i class="fas fa-check mr-1"></i> Success
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Race -->
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="flex items-center gap-2">
+                                        <i class="fas fa-globe text-cyan-400"></i>
+                                        <span class="font-medium">Race / Ethnicity</span>
+                                    </span>
+                                    <span class="font-orbitron text-cyan-400" id="resultRace">-</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-cyan" id="raceProgress" style="width: 0%"></div>
+                                </div>
+                                <div id="raceConfidence" class="text-right text-sm text-gray-500"></div>
+                            </div>
+
+                            <!-- Gender -->
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="flex items-center gap-2">
+                                        <i class="fas fa-venus-mars text-purple-400"></i>
+                                        <span class="font-medium">Gender</span>
+                                    </span>
+                                    <span class="font-orbitron text-purple-400" id="resultGender">-</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-purple" id="genderProgress" style="width: 0%"></div>
+                                </div>
+                                <div id="genderConfidence" class="text-right text-sm text-gray-500"></div>
+                            </div>
+
+                            <!-- Age -->
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="flex items-center gap-2">
+                                        <i class="fas fa-birthday-cake text-pink-400"></i>
+                                        <span class="font-medium">Estimated Age</span>
+                                    </span>
+                                    <span class="font-orbitron text-pink-400" id="resultAge">-</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill progress-pink" id="ageProgress" style="width: 0%"></div>
+                                </div>
+                                <div id="ageRange" class="text-right text-sm text-gray-500"></div>
+                            </div>
+
+                            <!-- Additional Details -->
+                            <div class="pt-4 border-t border-gray-800">
+                                <h4 class="font-medium mb-3 text-gray-400">Additional Information</h4>
+                                <div class="flex flex-wrap gap-2" id="additionalTags">
+                                    <!-- Tags will be added here -->
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex gap-4 pt-4">
+                                <button class="btn-outline flex-1 text-sm" onclick="saveToHistory()">
+                                    <i class="fas fa-save mr-2"></i> Save Result
+                                </button>
+                                <button class="btn-cyber flex-1 text-sm" onclick="clearResults()">
+                                    <i class="fas fa-redo mr-2"></i> New Analysis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD PAGE -->
+    <section id="dashboardPage" class="page-section">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <!-- Page Header -->
+            <div class="text-center mb-8">
+                <h2 class="font-orbitron text-3xl md:text-4xl font-bold mb-2">
+                    <span class="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+                        {{ translations[lang]['dash_title'] }}
+                    </span>
+                </h2>
+                <p class="text-gray-400">{{ translations[lang]['dash_sub'] }}</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="card-cyber rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <i class="fas fa-images text-2xl text-cyan-400"></i>
+                        <span class="text-xs text-gray-500">Total</span>
+                    </div>
+                    <div class="stat-number text-2xl md:text-3xl" id="dashTotalScans">0</div>
+                    <p class="text-gray-500 text-sm">{{ translations[lang]['dash_total'] }}</p>
+                </div>
+
+                <div class="card-cyber rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <i class="fas fa-calendar-day text-2xl text-purple-400"></i>
+                        <span class="text-xs text-gray-500">Today</span>
+                    </div>
+                    <div class="stat-number text-2xl md:text-3xl" id="dashTodayScans">0</div>
+                    <p class="text-gray-500 text-sm">{{ translations[lang]['dash_today'] }}</p>
+                </div>
+
+                <div class="card-cyber rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <i class="fas fa-check-circle text-2xl text-green-400"></i>
+                        <span class="text-xs text-gray-500">Success</span>
+                    </div>
+                    <div class="stat-number text-2xl md:text-3xl" id="dashSuccessRate">0%</div>
+                    <p class="text-gray-500 text-sm">{{ translations[lang]['dash_success'] }}</p>
+                </div>
+
+                <div class="card-cyber rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <i class="fas fa-clock text-2xl text-pink-400"></i>
+                        <span class="text-xs text-gray-500">Avg</span>
+                    </div>
+                    <div class="stat-number text-2xl md:text-3xl" id="dashAvgTime">0s</div>
+                    <p class="text-gray-500 text-sm">{{ translations[lang]['dash_avg'] }}</p>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <!-- Race Distribution -->
+                <div class="card-cyber rounded-2xl p-6">
+                    <h3 class="font-orbitron text-lg font-bold mb-6 flex items-center gap-2">
+                        <i class="fas fa-chart-pie text-cyan-400"></i>
+                        {{ translations[lang]['dash_race_dist'] }}
+                    </h3>
+                    <div class="space-y-4" id="raceDistribution">
+                        <div class="flex items-center gap-4">
+                            <span class="w-24 text-sm text-gray-400">Asian</span>
+                            <div class="flex-1 progress-bar">
+                                <div class="progress-fill progress-cyan" style="width: 0%" data-race="asian"></div>
+                            </div>
+                            <span class="w-12 text-right text-sm text-gray-400" data-race-count="asian">0</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-24 text-sm text-gray-400">White</span>
+                            <div class="flex-1 progress-bar">
+                                <div class="progress-fill progress-purple" style="width: 0%" data-race="white"></div>
+                            </div>
+                            <span class="w-12 text-right text-sm text-gray-400" data-race-count="white">0</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-24 text-sm text-gray-400">Black</span>
+                            <div class="flex-1 progress-bar">
+                                <div class="progress-fill progress-pink" style="width: 0%" data-race="black"></div>
+                            </div>
+                            <span class="w-12 text-right text-sm text-gray-400" data-race-count="black">0</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-24 text-sm text-gray-400">Latino</span>
+                            <div class="flex-1 progress-bar">
+                                <div class="progress-fill progress-cyan" style="width: 0%" data-race="latino"></div>
+                            </div>
+                            <span class="w-12 text-right text-sm text-gray-400" data-race-count="latino">0</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-24 text-sm text-gray-400">Middle East</span>
+                            <div class="flex-1 progress-bar">
+                                <div class="progress-fill progress-purple" style="width: 0%" data-race="middleeast"></div>
+                            </div>
+                            <span class="w-12 text-right text-sm text-gray-400" data-race-count="middleeast">0</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-24 text-sm text-gray-400">Indian</span>
+                            <div class="flex-1 progress-bar">
+                                <div class="progress-fill progress-pink" style="width: 0%" data-race="indian"></div>
+                            </div>
+                            <span class="w-12 text-right text-sm text-gray-400" data-race-count="indian">0</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-24 text-sm text-gray-400">Southeast Asian</span>
+                            <div class="flex-1 progress-bar">
+                                <div class="progress-fill progress-cyan" style="width: 0%" data-race="southeastasian"></div>
+                            </div>
+                            <span class="w-12 text-right text-sm text-gray-400" data-race-count="southeastasian">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gender & Age Distribution -->
+                <div class="card-cyber rounded-2xl p-6">
+                    <h3 class="font-orbitron text-lg font-bold mb-6 flex items-center gap-2">
+                        <i class="fas fa-venus-mars text-purple-400"></i>
+                        {{ translations[lang]['dash_gender_dist'] }}
+                    </h3>
+                    <div class="flex items-center justify-center gap-8 mb-8">
+                        <div class="text-center">
+                            <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-blue-500/20 to-blue-500/5 flex items-center justify-center mb-2">
+                                <i class="fas fa-mars text-4xl text-blue-400"></i>
+                            </div>
+                            <div class="font-orbitron text-2xl text-blue-400" id="dashMaleCount">0</div>
+                            <p class="text-gray-500 text-sm">Male</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-pink-500/20 to-pink-500/5 flex items-center justify-center mb-2">
+                                <i class="fas fa-venus text-4xl text-pink-400"></i>
+                            </div>
+                            <div class="font-orbitron text-2xl text-pink-400" id="dashFemaleCount">0</div>
+                            <p class="text-gray-500 text-sm">Female</p>
+                        </div>
+                    </div>
+
+                    <h4 class="font-orbitron text-sm font-bold mb-4 text-gray-400">{{ translations[lang]['dash_age_groups'] }}</h4>
+                    <div class="grid grid-cols-5 gap-2">
+                        <div class="text-center p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
+                            <div class="font-orbitron text-lg text-cyan-400" id="age0-18">0</div>
+                            <p class="text-xs text-gray-500">0-18</p>
+                        </div>
+                        <div class="text-center p-3 rounded-lg bg-purple-500/10 border border-purple-500/20">
+                            <div class="font-orbitron text-lg text-purple-400" id="age19-30">0</div>
+                            <p class="text-xs text-gray-500">19-30</p>
+                        </div>
+                        <div class="text-center p-3 rounded-lg bg-pink-500/10 border border-pink-500/20">
+                            <div class="font-orbitron text-lg text-pink-400" id="age31-45">0</div>
+                            <p class="text-xs text-gray-500">31-45</p>
+                        </div>
+                        <div class="text-center p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
+                            <div class="font-orbitron text-lg text-cyan-400" id="age46-60">0</div>
+                            <p class="text-xs text-gray-500">46-60</p>
+                        </div>
+                        <div class="text-center p-3 rounded-lg bg-purple-500/10 border border-purple-500/20">
+                            <div class="font-orbitron text-lg text-purple-400" id="age60+">0</div>
+                            <p class="text-xs text-gray-500">60+</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Table -->
+            <div class="card-cyber rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="font-orbitron text-lg font-bold flex items-center gap-2">
+                        <i class="fas fa-history text-cyan-400"></i>
+                        {{ translations[lang]['dash_history_title'] }}
+                    </h3>
+                    <button class="btn-outline text-sm" onclick="clearHistory()">
+                        <i class="fas fa-trash mr-2"></i> {{ translations[lang]['dash_btn_clear'] }}
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>{{ translations[lang]['dash_table_preview'] }}</th>
+                                <th>{{ translations[lang]['table_race'] }}</th>
+                                <th>{{ translations[lang]['table_gender'] }}</th>
+                                <th>{{ translations[lang]['table_age'] }}</th>
+                                <th>{{ translations[lang]['dash_table_time'] }}</th>
+                                <th>{{ translations[lang]['dash_table_actions'] }}</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center text-gray-500 py-8">
+                                    <i class="fas fa-inbox text-3xl mb-3 block"></i>
+                                    No detection history yet
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="aboutPage" class="page-section">
+        <div class="max-w-5xl mx-auto px-4 py-8">
+            <!-- Page Header -->
+            <div class="text-center mb-12">
+                <h2 class="font-orbitron text-3xl md:text-4xl font-bold mb-2">
+                    <span class="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+                        {{ translations[lang]['about_title'] }}
+                    </span>
+                </h2>
+                <p class="text-gray-400">{{ translations[lang]['about_sub'] }}</p>
+            </div>
+
+            <!-- What is FairFace -->
+            <div class="card-cyber rounded-2xl p-8 mb-8">
+                <div class="flex items-start gap-6">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-brain text-3xl text-cyan-400"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-orbitron text-xl font-bold mb-4">{{ translations[lang]['about_what_title'] }}</h3>
+                        <p class="text-gray-400 leading-relaxed mb-4">
+                            FairFace merupakan dataset wajah berskala besar yang dirancang secara khusus untuk mengurangi bias ras, gender, dan usia yang sering muncul pada model kecerdasan buatan. Dataset ini berisi ratusan ribu gambar wajah manusia yang dikumpulkan dari berbagai sumber publik dan diberi label atribut demografis secara sistematis.
+
+Tujuan utama FairFace adalah menyediakan data pelatihan yang lebih seimbang dan representatif sehingga model machine learning dan deep learning yang dilatih menggunakan dataset ini dapat bekerja secara adil terhadap berbagai kelompok manusia.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed">
+                            FairFace adalah sebuah dataset citra wajah (face image dataset) yang dikembangkan untuk mendukung penelitian computer vision, khususnya pada bidang pengenalan wajah (face recognition), klasifikasi atribut wajah, dan keadilan algoritma (algorithmic fairness).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="card-cyber rounded-xl p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-cyan-500/20 flex items-center justify-center">
+                            <i class="fas fa-globe text-xl text-cyan-400"></i>
+                        </div>
+                        <h4 class="font-orbitron font-bold">Race Detection</h4>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Identifies 7+ race/ethnicity categories including Asian, White, Black, Latino/Hispanic,
+                        Middle Eastern, Indian, and Southeast Asian with high accuracy.
+                    </p>
+                </div>
+
+                <div class="card-cyber rounded-xl p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <i class="fas fa-venus-mars text-xl text-purple-400"></i>
+                        </div>
+                        <h4 class="font-orbitron font-bold">Gender Classification</h4>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Accurately classifies gender as Male or Female based on facial features
+                        using advanced neural network analysis.
+                    </p>
+                </div>
+
+                <div class="card-cyber rounded-xl p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-pink-500/20 flex items-center justify-center">
+                            <i class="fas fa-birthday-cake text-xl text-pink-400"></i>
+                        </div>
+                        <h4 class="font-orbitron font-bold">Age Estimation</h4>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Estimates the apparent age of individuals from facial features,
+                        providing both a specific age and a likely age range.
+                    </p>
+                </div>
+
+                <div class="card-cyber rounded-xl p-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-xl text-green-400"></i>
+                        </div>
+                        <h4 class="font-orbitron font-bold">Privacy First</h4>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Your images are processed securely and are not stored permanently.
+                        We prioritize user privacy in all our operations.
+                    </p>
+                </div>
+            </div>
+
+            <!-- How to Use -->
+            <div class="card-cyber rounded-2xl p-8 mb-8">
+                <h3 class="font-orbitron text-xl font-bold mb-6 flex items-center gap-3">
+                    <i class="fas fa-question-circle text-cyan-400"></i>
+                    {{ translations[lang]['about_how_title'] }}
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center text-2xl font-bold">
+                            1
+                        </div>
+                        <h4 class="font-bold mb-2">{{ translations[lang]['about_step_1'] }}</h4>
+                        <p class="text-gray-400 text-sm">{{ translations[lang]['about_step_1_desc'] }}</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-2xl font-bold">
+                            2
+                        </div>
+                        <h4 class="font-bold mb-2">{{ translations[lang]['about_step_2'] }}</h4>
+                        <p class="text-gray-400 text-sm">{{ translations[lang]['about_step_2_desc'] }}</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-500 to-pink-600 flex items-center justify-center text-2xl font-bold">
+                            3
+                        </div>
+                        <h4 class="font-bold mb-2">{{ translations[lang]['about_step_3'] }}</h4>
+                        <p class="text-gray-400 text-sm">{{ translations[lang]['about_step_3_desc'] }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="glass rounded-xl p-6 border-l-4 border-yellow-500">
+                <div class="flex items-start gap-4">
+                    <i class="fas fa-exclamation-triangle text-xl text-yellow-500 mt-1"></i>
+                    <div>
+                        <h4 class="font-bold text-yellow-500 mb-2">{{ translations[lang]['disclaimer_title'] }}</h4>
+                        <p class="text-gray-400 text-sm">
+                            {{ translations[lang]['disclaimer_text'] }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Modal -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="glass-strong rounded-2xl p-6 max-w-md w-full">
+            <h3 class="font-orbitron text-lg font-bold mb-4" id="modalTitle">Modal Title</h3>
+            <p class="text-gray-400 mb-6" id="modalMessage">Modal message</p>
+            <div class="flex gap-4 justify-end">
+                <button class="btn-outline text-sm" onclick="closeModal()">Cancel</button>
+                <button class="btn-cyber text-sm" id="modalConfirmBtn" onclick="closeModal()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== State Management =====
+        let currentPage = 'home';
+        let currentMode = 'upload';
+        let cameraStream = null;
+        let isCameraOn = false;
+        let currentImageData = null;
+        let detectionHistory = [];
+        let currentResult = null;
+
+        // ===== Navigation =====
+        function showPage(page) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show target page
+            document.getElementById(page + 'Page').classList.add('active');
+
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === page) {
+                    link.classList.add('active');
+                }
+            });
+
+            currentPage = page;
+
+            // Update dashboard stats when showing dashboard
+            if (page === 'dashboard') {
+                updateDashboardStats();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        }
+
+        // ===== Detection Mode =====
+        function switchMode(mode) {
+            currentMode = mode;
+
+            // Update tabs
+            document.getElementById('tabUpload').classList.toggle('active', mode === 'upload');
+            document.getElementById('tabRealtime').classList.toggle('active', mode === 'realtime');
+
+            // Show/hide modes
+            document.getElementById('uploadMode').classList.toggle('hidden', mode !== 'upload');
+            document.getElementById('realtimeMode').classList.toggle('hidden', mode !== 'realtime');
+
+            // Stop camera if switching away from realtime
+            if (mode !== 'realtime' && isCameraOn) {
+                stopCamera();
+            }
+        }
+
+        // ===== Image Upload =====
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                processImageFile(file);
+            }
+        }
+
+        function processImageFile(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentImageData = e.target.result;
+                document.getElementById('imagePreview').src = currentImageData;
+                document.getElementById('uploadPlaceholder').classList.add('hidden');
+                document.getElementById('imagePreviewContainer').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearImage() {
+            currentImageData = null;
+            document.getElementById('imageInput').value = '';
+            document.getElementById('imagePreview').src = '';
+            document.getElementById('uploadPlaceholder').classList.remove('hidden');
+            document.getElementById('imagePreviewContainer').classList.add('hidden');
+        }
+
+        // Drag and drop
+        const dropZone = document.getElementById('dropZone');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                processImageFile(file);
+            }
+        });
+
+        dropZone.addEventListener('click', (e) => {
+            if (e.target === dropZone || e.target.closest('#uploadPlaceholder')) {
+                document.getElementById('imageInput').click();
+            }
+        });
+
+        // ===== Camera Functions =====
+        async function toggleCamera() {
+            if (isCameraOn) {
+                stopCamera();
+            } else {
+                await startCamera();
+            }
+        }
+
+        async function startCamera() {
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }
+                });
+
+                const video = document.getElementById('webcam');
+                video.srcObject = cameraStream;
+
+                document.getElementById('cameraOff').classList.add('hidden');
+                document.getElementById('cameraBtn').innerHTML = '<i class="fas fa-stop mr-2"></i> Stop Camera';
+                document.getElementById('captureBtn').disabled = false;
+
+                isCameraOn = true;
+            } catch (err) {
+                showModal('Camera Error', 'Unable to access camera. Please check permissions and try again.');
+            }
+        }
+
+        function stopCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+
+            document.getElementById('webcam').srcObject = null;
+            document.getElementById('cameraOff').classList.remove('hidden');
+            document.getElementById('cameraBtn').innerHTML = '<i class="fas fa-power-off mr-2"></i> Start Camera';
+            document.getElementById('captureBtn').disabled = true;
+
+            isCameraOn = false;
+        }
+
+        function captureAndAnalyze() {
+            const video = document.getElementById('webcam');
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+
+            currentImageData = canvas.toDataURL('image/jpeg', 0.9);
+            analyzeImage(currentImageData);
+        }
+
+        // ===== Analysis Functions =====
+        async function analyzeUploadedImage() {
+            if (!currentImageData) {
+                showModal('No Image', 'Please upload an image first before analyzing.');
+                return;
+            }
+            analyzeImage(currentImageData);
+        }
+
+        async function analyzeImage(imageData) {
+            showLoadingState();
+
+            try {
+                // Prepare FormData for the request
+                const response = await fetch(imageData);
+                const blob = await response.blob();
+                const formData = new FormData();
+                formData.append('file', blob, 'face.jpg');
+
+                // Send to local Flask backend for analysis
+                const result = await fetch('/detect', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!result.ok) {
+                    const errorData = await result.json();
+                    throw new Error(errorData.message || 'Server error');
+                }
+
+                const data = await result.json();
+                
+                if (data.status === 'complete') {
+                    displayResults(data, imageData);
+                } else {
+                    throw new Error(data.message || 'Unknown error');
+                }
+
+            } catch (err) {
+                showEmptyState();
+                showModal('Analysis Error', 'Failed to analyze the image: ' + err.message);
+                console.error('Detection error:', err);
+            }
+        }
+
+        function showLoadingState() {
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('resultsContainer').classList.add('hidden');
+            document.getElementById('loadingState').classList.remove('hidden');
+        }
+
+        function showEmptyState() {
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('resultsContainer').classList.add('hidden');
+            document.getElementById('emptyState').classList.remove('hidden');
+        }
+
+        function displayResults(data, imageData) {
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('resultsContainer').classList.remove('hidden');
+
+            // Store current result
+            currentResult = { ...data, imageData, timestamp: new Date() };
+
+            // Update face preview
+            document.getElementById('resultFacePreview').src = imageData;
+            document.getElementById('resultTimestamp').textContent = new Date().toLocaleString();
+
+            // Update race
+            document.getElementById('resultRace').textContent = data.race || 'Unknown';
+            document.getElementById('raceProgress').style.width = (data.race_confidence || 75) + '%';
+            document.getElementById('raceConfidence').textContent = `Confidence: ${data.race_confidence || 75}%`;
+
+            // Update gender
+            document.getElementById('resultGender').textContent = data.gender || 'Unknown';
+            document.getElementById('genderProgress').style.width = (data.gender_confidence || 75) + '%';
+            document.getElementById('genderConfidence').textContent = `Confidence: ${data.gender_confidence || 75}%`;
+
+            // Update age
+            document.getElementById('resultAge').textContent = data.age ? `${data.age} years` : 'Unknown';
+            document.getElementById('ageProgress').style.width = Math.min((data.age / 100) * 100, 100) + '%';
+            document.getElementById('ageRange').textContent = data.age_range ? `Range: ${data.age_range}` : '';
+
+            // Update additional tags
+            const tagsContainer = document.getElementById('additionalTags');
+            tagsContainer.innerHTML = '';
+
+            if (data.additional_info && data.additional_info.length > 0) {
+                data.additional_info.forEach(info => {
+                    const tag = document.createElement('span');
+                    tag.className = 'result-tag';
+                    tag.innerHTML = `<i class="fas fa-tag text-cyan-400"></i> ${info}`;
+                    tagsContainer.appendChild(tag);
+                });
+            } else {
+                const tag = document.createElement('span');
+                tag.className = 'result-tag';
+                tag.innerHTML = `<i class="fas fa-check-circle text-green-400"></i> Analysis Complete`;
+                tagsContainer.appendChild(tag);
+            }
+        }
+
+        function clearResults() {
+            currentResult = null;
+            showEmptyState();
+            clearImage();
+        }
+
+        function saveToHistory() {
+            if (!currentResult) {
+                showModal('No Results', 'Please perform a detection first before saving.');
+                return;
+            }
+
+            detectionHistory.unshift({
+                id: Date.now(),
+                ...currentResult
+            });
+
+            // Keep only last 50 entries
+            if (detectionHistory.length > 50) {
+                detectionHistory = detectionHistory.slice(0, 50);
+            }
+
+            updateHistoryTable();
+            updateDashboardStats();
+
+            showModal('Saved!', 'Detection result has been saved to history.');
+        }
+
+        // ===== Dashboard Functions =====
+        function updateDashboardStats() {
+            const total = detectionHistory.length;
+            const today = detectionHistory.filter(h => {
+                const histDate = new Date(h.timestamp);
+                const today = new Date();
+                return histDate.toDateString() === today.toDateString();
+            }).length;
+
+            document.getElementById('dashTotalScans').textContent = total;
+            document.getElementById('dashTodayScans').textContent = today;
+            document.getElementById('dashSuccessRate').textContent = total > 0 ? '100%' : '0%';
+            document.getElementById('dashAvgTime').textContent = '~2s';
+
+            // Update gender counts
+            const males = detectionHistory.filter(h => h.gender === 'Male').length;
+            const females = detectionHistory.filter(h => h.gender === 'Female').length;
+            document.getElementById('dashMaleCount').textContent = males;
+            document.getElementById('dashFemaleCount').textContent = females;
+
+            // Update race distribution
+            const raceCounts = {};
+            detectionHistory.forEach(h => {
+                const race = (h.race || 'Unknown').toLowerCase().replace(/[^a-z]/g, '');
+                raceCounts[race] = (raceCounts[race] || 0) + 1;
+            });
+
+            ['asian', 'white', 'black', 'latino', 'middleeast', 'indian', 'southeastasian'].forEach(race => {
+                const count = raceCounts[race] || 0;
+                const percent = total > 0 ? (count / total) * 100 : 0;
+                const bar = document.querySelector(`[data-race="${race}"]`);
+                const countEl = document.querySelector(`[data-race-count="${race}"]`);
+                if (bar) bar.style.width = percent + '%';
+                if (countEl) countEl.textContent = count;
+            });
+
+            // Update age groups
+            const ageGroups = { '0-18': 0, '19-30': 0, '31-45': 0, '46-60': 0, '60+': 0 };
+            detectionHistory.forEach(h => {
+                const age = h.age || 0;
+                if (age <= 18) ageGroups['0-18']++;
+                else if (age <= 30) ageGroups['19-30']++;
+                else if (age <= 45) ageGroups['31-45']++;
+                else if (age <= 60) ageGroups['46-60']++;
+                else ageGroups['60+']++;
+            });
+
+            Object.entries(ageGroups).forEach(([range, count]) => {
+                const el = document.getElementById(`age${range}`);
+                if (el) el.textContent = count;
+            });
+        }
+
+        function updateHistoryTable() {
+            const tbody = document.getElementById('historyTableBody');
+
+            if (detectionHistory.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center text-gray-500 py-8">
+                            <i class="fas fa-inbox text-3xl mb-3 block"></i>
+                            No detection history yet
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = detectionHistory.map(item => `
+                <tr>
+                    <td>
+                        <img src="${item.imageData}" class="w-12 h-12 rounded-lg object-cover border border-cyan-500/30">
+                    </td>
+                    <td>
+                        <span class="text-cyan-400">${item.race || 'Unknown'}</span>
+                    </td>
+                    <td>
+                        <span class="text-purple-400">${item.gender || 'Unknown'}</span>
+                    </td>
+                    <td>
+                        <span class="text-pink-400">${item.age || 'N/A'}</span>
+                    </td>
+                    <td class="text-gray-400 text-sm">
+                        ${new Date(item.timestamp).toLocaleString()}
+                    </td>
+                    <td>
+                        <button onclick="deleteHistoryItem(${item.id})" class="text-red-400 hover:text-red-300 transition">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function deleteHistoryItem(id) {
+            detectionHistory = detectionHistory.filter(h => h.id !== id);
+            updateHistoryTable();
+            updateDashboardStats();
+        }
+
+        function clearHistory() {
+            showConfirmModal('Clear History', 'Are you sure you want to clear all detection history?', () => {
+                detectionHistory = [];
+                updateHistoryTable();
+                updateDashboardStats();
+            });
+        }
+
+        // ===== Modal Functions =====
+        function showModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modalConfirmBtn').onclick = closeModal;
+            document.getElementById('customModal').classList.remove('hidden');
+            document.getElementById('customModal').classList.add('flex');
+        }
+
+        function showConfirmModal(title, message, onConfirm) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modalConfirmBtn').onclick = () => {
+                onConfirm();
+                closeModal();
+            };
+            document.getElementById('customModal').classList.remove('hidden');
+            document.getElementById('customModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+            document.getElementById('customModal').classList.remove('flex');
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('customModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('customModal')) {
+                closeModal();
+            }
+        });
+
+        // ===== Initialize =====
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dark mode detection
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+            }
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+                if (event.matches) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            });
+
+            // Initialize dashboard
+            updateDashboardStats();
+            updateHistoryTable();
+        });
+    </script>
+</body>
+</html>
